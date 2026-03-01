@@ -1,5 +1,6 @@
-import 'package:crypto_bloc/cubit/crypto_cubit.dart';
-import 'package:crypto_bloc/cubit/crypto_state.dart';
+import 'package:crypto_bloc/bloc/crypto_bloc.dart';
+import 'package:crypto_bloc/bloc/crypto_event.dart';
+import 'package:crypto_bloc/bloc/crypto_state.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -10,7 +11,7 @@ class CryptoPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: Text('Crypto App'), actions: []),
-      body: BlocConsumer<CryptoCubit, CryptoState>(
+      body: BlocConsumer<CryptoBloc, CryptoState>(
         listener: (context, state) {
           if (state.error != null) {
             ScaffoldMessenger.of(
@@ -25,6 +26,21 @@ class CryptoPage extends StatelessWidget {
           return Column(
             children: [
               SizedBox(height: 20),
+              Wrap(
+                spacing: 8,
+                children: [
+                  ElevatedButton(
+                    onPressed: () {
+                      context.read<CryptoBloc>().add(FilterGainers());
+                    },
+                    child: Text('Рост'),
+                  ),
+                  ElevatedButton(onPressed: () {
+                      context.read<CryptoBloc>().add(ResetFilter());
+                  }, child: Text('Сброс')),
+                ],
+              ),
+              SizedBox(height: 20),
               Expanded(
                 child: ListView.builder(
                   itemCount: state.cryptoList.length,
@@ -33,11 +49,11 @@ class CryptoPage extends StatelessWidget {
                     return Card(
                       child: ListTile(
                         title: Text(crypto.name),
-                        subtitle: Text(crypto.price.toString()),
+                        subtitle: Text('${crypto.priceUsd}\$'),
                         trailing: Text(
-                          '${crypto.change}%',
+                          '${crypto.percentChange24h}%',
                           style: TextStyle(
-                            color: crypto.change >= 0
+                            color: double.parse(crypto.percentChange24h) >= 0
                                 ? Colors.green
                                 : Colors.red,
                           ),

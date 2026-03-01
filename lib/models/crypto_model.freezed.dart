@@ -11,30 +11,33 @@ part of 'crypto_model.dart';
 
 // dart format off
 T _$identity<T>(T value) => value;
+
 /// @nodoc
 mixin _$CryptoModel {
 
- String get name; String get symbol; double get price; double get change;
+ String get id; String get name; String get symbol; int get rank;@JsonKey(name: 'price_usd') String get priceUsd;@JsonKey(name: 'percent_change_24h') String get percentChange24h;
 /// Create a copy of CryptoModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
 $CryptoModelCopyWith<CryptoModel> get copyWith => _$CryptoModelCopyWithImpl<CryptoModel>(this as CryptoModel, _$identity);
 
+  /// Serializes this CryptoModel to a JSON map.
+  Map<String, dynamic> toJson();
 
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CryptoModel&&(identical(other.name, name) || other.name == name)&&(identical(other.symbol, symbol) || other.symbol == symbol)&&(identical(other.price, price) || other.price == price)&&(identical(other.change, change) || other.change == change));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CryptoModel&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.symbol, symbol) || other.symbol == symbol)&&(identical(other.rank, rank) || other.rank == rank)&&(identical(other.priceUsd, priceUsd) || other.priceUsd == priceUsd)&&(identical(other.percentChange24h, percentChange24h) || other.percentChange24h == percentChange24h));
 }
 
-
+@JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,name,symbol,price,change);
+int get hashCode => Object.hash(runtimeType,id,name,symbol,rank,priceUsd,percentChange24h);
 
 @override
 String toString() {
-  return 'CryptoModel(name: $name, symbol: $symbol, price: $price, change: $change)';
+  return 'CryptoModel(id: $id, name: $name, symbol: $symbol, rank: $rank, priceUsd: $priceUsd, percentChange24h: $percentChange24h)';
 }
 
 
@@ -45,7 +48,7 @@ abstract mixin class $CryptoModelCopyWith<$Res>  {
   factory $CryptoModelCopyWith(CryptoModel value, $Res Function(CryptoModel) _then) = _$CryptoModelCopyWithImpl;
 @useResult
 $Res call({
- String name, String symbol, double price, double change
+ String id, String name, String symbol, int rank,@JsonKey(name: 'price_usd') String priceUsd,@JsonKey(name: 'percent_change_24h') String percentChange24h
 });
 
 
@@ -62,13 +65,15 @@ class _$CryptoModelCopyWithImpl<$Res>
 
 /// Create a copy of CryptoModel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? name = null,Object? symbol = null,Object? price = null,Object? change = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? symbol = null,Object? rank = null,Object? priceUsd = null,Object? percentChange24h = null,}) {
   return _then(_self.copyWith(
-name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,symbol: null == symbol ? _self.symbol : symbol // ignore: cast_nullable_to_non_nullable
-as String,price: null == price ? _self.price : price // ignore: cast_nullable_to_non_nullable
-as double,change: null == change ? _self.change : change // ignore: cast_nullable_to_non_nullable
-as double,
+as String,rank: null == rank ? _self.rank : rank // ignore: cast_nullable_to_non_nullable
+as int,priceUsd: null == priceUsd ? _self.priceUsd : priceUsd // ignore: cast_nullable_to_non_nullable
+as String,percentChange24h: null == percentChange24h ? _self.percentChange24h : percentChange24h // ignore: cast_nullable_to_non_nullable
+as String,
   ));
 }
 
@@ -153,10 +158,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String name,  String symbol,  double price,  double change)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String name,  String symbol,  int rank, @JsonKey(name: 'price_usd')  String priceUsd, @JsonKey(name: 'percent_change_24h')  String percentChange24h)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _CryptoModel() when $default != null:
-return $default(_that.name,_that.symbol,_that.price,_that.change);case _:
+return $default(_that.id,_that.name,_that.symbol,_that.rank,_that.priceUsd,_that.percentChange24h);case _:
   return orElse();
 
 }
@@ -174,10 +179,10 @@ return $default(_that.name,_that.symbol,_that.price,_that.change);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String name,  String symbol,  double price,  double change)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String name,  String symbol,  int rank, @JsonKey(name: 'price_usd')  String priceUsd, @JsonKey(name: 'percent_change_24h')  String percentChange24h)  $default,) {final _that = this;
 switch (_that) {
 case _CryptoModel():
-return $default(_that.name,_that.symbol,_that.price,_that.change);case _:
+return $default(_that.id,_that.name,_that.symbol,_that.rank,_that.priceUsd,_that.percentChange24h);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -194,10 +199,10 @@ return $default(_that.name,_that.symbol,_that.price,_that.change);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String name,  String symbol,  double price,  double change)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String name,  String symbol,  int rank, @JsonKey(name: 'price_usd')  String priceUsd, @JsonKey(name: 'percent_change_24h')  String percentChange24h)?  $default,) {final _that = this;
 switch (_that) {
 case _CryptoModel() when $default != null:
-return $default(_that.name,_that.symbol,_that.price,_that.change);case _:
+return $default(_that.id,_that.name,_that.symbol,_that.rank,_that.priceUsd,_that.percentChange24h);case _:
   return null;
 
 }
@@ -206,16 +211,18 @@ return $default(_that.name,_that.symbol,_that.price,_that.change);case _:
 }
 
 /// @nodoc
-
+@JsonSerializable()
 
 class _CryptoModel implements CryptoModel {
-  const _CryptoModel({required this.name, required this.symbol, required this.price, required this.change});
-  
+  const _CryptoModel({required this.id, required this.name, required this.symbol, required this.rank, @JsonKey(name: 'price_usd') required this.priceUsd, @JsonKey(name: 'percent_change_24h') required this.percentChange24h});
+  factory _CryptoModel.fromJson(Map<String, dynamic> json) => _$CryptoModelFromJson(json);
 
+@override final  String id;
 @override final  String name;
 @override final  String symbol;
-@override final  double price;
-@override final  double change;
+@override final  int rank;
+@override@JsonKey(name: 'price_usd') final  String priceUsd;
+@override@JsonKey(name: 'percent_change_24h') final  String percentChange24h;
 
 /// Create a copy of CryptoModel
 /// with the given fields replaced by the non-null parameter values.
@@ -223,20 +230,23 @@ class _CryptoModel implements CryptoModel {
 @pragma('vm:prefer-inline')
 _$CryptoModelCopyWith<_CryptoModel> get copyWith => __$CryptoModelCopyWithImpl<_CryptoModel>(this, _$identity);
 
-
+@override
+Map<String, dynamic> toJson() {
+  return _$CryptoModelToJson(this, );
+}
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CryptoModel&&(identical(other.name, name) || other.name == name)&&(identical(other.symbol, symbol) || other.symbol == symbol)&&(identical(other.price, price) || other.price == price)&&(identical(other.change, change) || other.change == change));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CryptoModel&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.symbol, symbol) || other.symbol == symbol)&&(identical(other.rank, rank) || other.rank == rank)&&(identical(other.priceUsd, priceUsd) || other.priceUsd == priceUsd)&&(identical(other.percentChange24h, percentChange24h) || other.percentChange24h == percentChange24h));
 }
 
-
+@JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,name,symbol,price,change);
+int get hashCode => Object.hash(runtimeType,id,name,symbol,rank,priceUsd,percentChange24h);
 
 @override
 String toString() {
-  return 'CryptoModel(name: $name, symbol: $symbol, price: $price, change: $change)';
+  return 'CryptoModel(id: $id, name: $name, symbol: $symbol, rank: $rank, priceUsd: $priceUsd, percentChange24h: $percentChange24h)';
 }
 
 
@@ -247,7 +257,7 @@ abstract mixin class _$CryptoModelCopyWith<$Res> implements $CryptoModelCopyWith
   factory _$CryptoModelCopyWith(_CryptoModel value, $Res Function(_CryptoModel) _then) = __$CryptoModelCopyWithImpl;
 @override @useResult
 $Res call({
- String name, String symbol, double price, double change
+ String id, String name, String symbol, int rank,@JsonKey(name: 'price_usd') String priceUsd,@JsonKey(name: 'percent_change_24h') String percentChange24h
 });
 
 
@@ -264,13 +274,15 @@ class __$CryptoModelCopyWithImpl<$Res>
 
 /// Create a copy of CryptoModel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? name = null,Object? symbol = null,Object? price = null,Object? change = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? symbol = null,Object? rank = null,Object? priceUsd = null,Object? percentChange24h = null,}) {
   return _then(_CryptoModel(
-name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,symbol: null == symbol ? _self.symbol : symbol // ignore: cast_nullable_to_non_nullable
-as String,price: null == price ? _self.price : price // ignore: cast_nullable_to_non_nullable
-as double,change: null == change ? _self.change : change // ignore: cast_nullable_to_non_nullable
-as double,
+as String,rank: null == rank ? _self.rank : rank // ignore: cast_nullable_to_non_nullable
+as int,priceUsd: null == priceUsd ? _self.priceUsd : priceUsd // ignore: cast_nullable_to_non_nullable
+as String,percentChange24h: null == percentChange24h ? _self.percentChange24h : percentChange24h // ignore: cast_nullable_to_non_nullable
+as String,
   ));
 }
 

@@ -1,3 +1,5 @@
+import 'package:crypto_bloc/bloc/crypto_bloc.dart';
+import 'package:crypto_bloc/bloc/crypto_event.dart';
 import 'package:crypto_bloc/crypto_page.dart';
 import 'package:crypto_bloc/crypto_repository.dart';
 import 'package:crypto_bloc/cubit/crypto_cubit.dart';
@@ -17,7 +19,7 @@ class MyApp extends StatelessWidget {
       title: 'Flutter Demo',
       theme: ThemeData(colorScheme: .fromSeed(seedColor: Colors.deepPurple)),
       home: BlocProvider(
-        create: (_) => CryptoCubit(CryptoRepository())..loadCryptoData(),
+        create: (_) => CryptoBloc(CryptoRepository())..add(LoadCryptoData()),
         child: CryptoPage(),
       ),
     );

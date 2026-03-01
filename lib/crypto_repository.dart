@@ -1,14 +1,24 @@
+import 'dart:convert';
+
 import 'package:crypto_bloc/models/crypto_model.dart';
+import 'package:http/http.dart' as http;
 
 class CryptoRepository {
   Future<List<CryptoModel>> fetchCryptoData() async {
-    await Future.delayed(Duration(seconds: 5));
+    final response = await http.get(
+      Uri.parse('https://api.coinlore.net/api/tickers/'),
+    );
 
-    return [
-      CryptoModel(name: 'Bitcoin', symbol: '', price: 65000, change: 2.5),
-      CryptoModel(name: 'Ethereum', symbol: '', price: 3200, change: -1.2),
-      CryptoModel(name: 'Solano', symbol: '', price: 150, change: 4.8),
-      CryptoModel(name: 'Cardano', symbol: '', price: 0.55, change: 0.3)
-    ];
+    if (response.statusCode == 200) {
+      final data = jsonDecode(response.body);
+      final list = data['data'];
+      List<CryptoModel> cryptoList = list
+          .map<CryptoModel>((e) => CryptoModel.fromJson(e))
+          .toList();
+
+      return cryptoList;
+    } else {
+      throw Exception('Ошибка API');
+    }
   }
 }
