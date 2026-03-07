@@ -2,11 +2,22 @@ import 'package:crypto_bloc/bloc/crypto_bloc.dart';
 import 'package:crypto_bloc/bloc/crypto_event.dart';
 import 'package:crypto_bloc/crypto_page.dart';
 import 'package:crypto_bloc/crypto_repository.dart';
-import 'package:crypto_bloc/cubit/crypto_cubit.dart';
+import 'package:crypto_bloc/models/crypto_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:hive_ce_flutter/hive_ce_flutter.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  await Hive.initFlutter();
+
+  Hive.registerAdapter(CryptoModelAdapter());
+
+  await Hive.openBox<CryptoModel>('cryptoBox');
+
+  await Hive.openBox('settingsBox');
+
   runApp(const MyApp());
 }
 

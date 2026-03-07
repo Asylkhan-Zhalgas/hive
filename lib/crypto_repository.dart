@@ -1,9 +1,19 @@
 import 'dart:convert';
 
 import 'package:crypto_bloc/models/crypto_model.dart';
+import 'package:hive_ce/hive_ce.dart';
 import 'package:http/http.dart' as http;
 
 class CryptoRepository {
+  final Box<CryptoModel> _cryptoBox = Hive.box<CryptoModel>('cryptoBox');
+  final Box _settingsBox = Hive.box('settingsBox');
+
+  List<CryptoModel> getLocalCryptoData() {
+    return _cryptoBox.values.toList();
+  }
+
+  Future<void> clearCache() => _cryptoBox.clear();
+
   Future<List<CryptoModel>> fetchCryptoData() async {
     final response = await http.get(
       Uri.parse('https://api.coinlore.net/api/tickers/'),
@@ -15,6 +25,12 @@ class CryptoRepository {
       List<CryptoModel> cryptoList = list
           .map<CryptoModel>((e) => CryptoModel.fromJson(e))
           .toList();
+
+      await _cryptoBox.clear();
+      await _cryptoBox.addAll(cryptoList);
+      _settingsBox.put(
+        'last_update', DateTime.now().toString()
+      );
 
       return cryptoList;
     } else {
